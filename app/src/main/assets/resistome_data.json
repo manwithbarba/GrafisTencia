@@ -1,0 +1,451 @@
+{
+  "metadata": {
+    "version": "1.0.0-mvp",
+    "description": "GrafisTencia Knowledge Base — Antimicrobial Resistance Graph",
+    "last_updated": "2026-03-01",
+    "source": "Based on CLSI/EUCAST guidelines, WHO AWaRe classification, and published literature."
+  },
+  "pathogens": [
+    {
+      "id": "path_kpneumoniae",
+      "name": "Klebsiella pneumoniae",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Enterobacteria frecuente en infecciones nosocomiales. Productora habitual de carbapenemasas (KPC, NDM, OXA-48)."
+    },
+    {
+      "id": "path_paeruginosa",
+      "name": "Pseudomonas aeruginosa",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Bacilo Gram negativo no fermentador. Resistencia intrínseca a múltiples antibióticos. Productora de metalo-betalactamasas."
+    },
+    {
+      "id": "path_abaumannii",
+      "name": "Acinetobacter baumannii",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Patógeno nosocomial con alta tasa de multirresistencia. Frecuente en UCI."
+    },
+    {
+      "id": "path_ecoli",
+      "name": "Escherichia coli",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Causa más frecuente de infección urinaria. Productora de BLEE (CTX-M) y en menor frecuencia carbapenemasas."
+    },
+    {
+      "id": "path_saureus",
+      "name": "Staphylococcus aureus",
+      "gram_type": "GRAM_POSITIVE",
+      "description": "Coco Gram positivo. MRSA mediado por mecA. Causa de bacteriemia, endocarditis y osteomielitis."
+    },
+    {
+      "id": "path_efaecium",
+      "name": "Enterococcus faecium",
+      "gram_type": "GRAM_POSITIVE",
+      "description": "Cocobacilo Gram positivo. Resistencia intrínseca a cefalosporinas. VRE mediado por VanA/VanB."
+    },
+    {
+      "id": "path_efaecalis",
+      "name": "Enterococcus faecalis",
+      "gram_type": "GRAM_POSITIVE",
+      "description": "Enterococo más frecuente. Generalmente sensible a ampicilina a diferencia de E. faecium."
+    },
+    {
+      "id": "path_spneumoniae",
+      "name": "Streptococcus pneumoniae",
+      "gram_type": "GRAM_POSITIVE",
+      "description": "Diplococo Gram positivo. Causa de neumonía, meningitis y otitis. Resistencia mediada por alteración de PBP."
+    },
+    {
+      "id": "path_ecloaceae",
+      "name": "Enterobacter cloacae",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Enterobacteria con AmpC cromosómico inducible. Riesgo de selección de resistencia bajo tratamiento con C3G."
+    },
+    {
+      "id": "path_senterica",
+      "name": "Salmonella enterica",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "Bacilo Gram negativo. Causa de gastroenteritis y bacteriemia. Resistencia creciente a fluoroquinolonas."
+    },
+    {
+      "id": "path_smaltophilia",
+      "name": "Stenotrophomonas maltophilia",
+      "gram_type": "GRAM_NEGATIVE",
+      "description": "No fermentador con resistencia intrínseca a carbapenemes. Tratamiento de elección: TMP-SMX."
+    },
+    {
+      "id": "path_cdiff",
+      "name": "Clostridioides difficile",
+      "gram_type": "GRAM_POSITIVE",
+      "description": "Bacilo anaerobio esporulado. Causa de colitis asociada a antibióticos."
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "mech_kpc",
+      "name": "KPC (Klebsiella pneumoniae Carbapenemase)",
+      "type": "CARBAPENEMASE",
+      "description": "Serina carbapenemasa de clase A de Ambler. Hidroliza carbapenemes, cefalosporinas y penicilinas. Inhibida por avibactam y vaborbactam."
+    },
+    {
+      "id": "mech_ndm",
+      "name": "NDM (New Delhi Metallo-β-lactamase)",
+      "type": "CARBAPENEMASE",
+      "description": "Metalo-betalactamasa de clase B. Hidroliza todos los β-lactámicos excepto aztreonam. No inhibida por avibactam."
+    },
+    {
+      "id": "mech_vim",
+      "name": "VIM (Verona Integron-encoded MBL)",
+      "type": "CARBAPENEMASE",
+      "description": "Metalo-betalactamasa de clase B. Prevalente en P. aeruginosa. Perfil similar a NDM."
+    },
+    {
+      "id": "mech_imp",
+      "name": "IMP (Imipenemase)",
+      "type": "CARBAPENEMASE",
+      "description": "Metalo-betalactamasa de clase B. Enzima de clase B más antigua. Prevalente en Japón y Australia."
+    },
+    {
+      "id": "mech_oxa48",
+      "name": "OXA-48 (Oxacillinase-48)",
+      "type": "CARBAPENEMASE",
+      "description": "Carbapenemasa de clase D. Hidroliza débilmente carbapenemes. Difícil detección fenotípica. Inhibida por avibactam."
+    },
+    {
+      "id": "mech_ctxm",
+      "name": "CTX-M (BLEE)",
+      "type": "ESBL",
+      "description": "β-lactamasa de espectro extendido más prevalente globalmente. Hidroliza cefalosporinas de tercera generación. Inhibida por ácido clavulánico."
+    },
+    {
+      "id": "mech_ampc",
+      "name": "AmpC β-lactamasa",
+      "type": "AMPC",
+      "description": "Cefalosporinasa cromosómica inducible. Hidroliza cefalosporinas y es resistente a inhibidores clásicos (clavulánico). No hidroliza C4G."
+    },
+    {
+      "id": "mech_meca",
+      "name": "mecA (PBP2a)",
+      "type": "PBP_MODIFICATION",
+      "description": "Gen que codifica PBP2a con baja afinidad por β-lactámicos. Confiere resistencia a meticilina/oxacilina (MRSA)."
+    },
+    {
+      "id": "mech_vana",
+      "name": "VanA (Vancomycin resistance)",
+      "type": "GLYCOPEPTIDE_RESISTANCE",
+      "description": "Ligasa D-Ala-D-Lac que confiere resistencia de alto nivel a vancomicina y teicoplanina."
+    },
+    {
+      "id": "mech_vanb",
+      "name": "VanB (Vancomycin resistance)",
+      "type": "GLYCOPEPTIDE_RESISTANCE",
+      "description": "Confiere resistencia a vancomicina pero no a teicoplanina. Fenotipo de resistencia variable."
+    },
+    {
+      "id": "mech_efflux",
+      "name": "Bomba de eflujo (MexAB-OprM)",
+      "type": "EFFLUX_PUMP",
+      "description": "Sistema de eflujo RND en P. aeruginosa. Expulsa fluoroquinolonas, β-lactámicos y otros antibióticos."
+    },
+    {
+      "id": "mech_porin_loss",
+      "name": "Pérdida de porinas (OprD)",
+      "type": "PORIN_LOSS",
+      "description": "Pérdida del canal OprD en P. aeruginosa. Confiere resistencia a imipenem pero no a meropenem."
+    }
+  ],
+  "antibiotics": [
+    {
+      "id": "abx_meropenem",
+      "name": "Meropenem",
+      "family": "CARBAPENEM",
+      "spectrum": "BROAD",
+      "description": "Carbapenem de amplio espectro. Estable frente a AmpC y BLEE."
+    },
+    {
+      "id": "abx_imipenem",
+      "name": "Imipenem-Cilastatina",
+      "family": "CARBAPENEM",
+      "spectrum": "BROAD",
+      "description": "Primer carbapenem. Actividad anti-Pseudomona. Susceptible a pérdida de porina OprD."
+    },
+    {
+      "id": "abx_ertapenem",
+      "name": "Ertapenem",
+      "family": "CARBAPENEM",
+      "spectrum": "BROAD",
+      "description": "Carbapenem sin actividad anti-Pseudomona ni anti-Acinetobacter. Ideal para infecciones comunitarias por BLEE."
+    },
+    {
+      "id": "abx_cza",
+      "name": "Ceftazidima-Avibactam (CZA)",
+      "family": "BL_BLI_COMBINATION",
+      "spectrum": "EXTENDED",
+      "description": "Combinación C3G + inhibidor de nueva generación. Activo contra KPC y OXA-48. No activo contra MBL."
+    },
+    {
+      "id": "abx_mvb",
+      "name": "Meropenem-Vaborbactam",
+      "family": "BL_BLI_COMBINATION",
+      "spectrum": "EXTENDED",
+      "description": "Carbapenem + inhibidor borónico. Activo contra KPC. No activo contra MBL ni OXA-48."
+    },
+    {
+      "id": "abx_ceftolozane",
+      "name": "Ceftolozano-Tazobactam",
+      "family": "BL_BLI_COMBINATION",
+      "spectrum": "EXTENDED",
+      "description": "Cefalosporina anti-Pseudomona + inhibidor clásico. Activo contra P. aeruginosa MDR (no carbapenemasa)."
+    },
+    {
+      "id": "abx_aztreonam",
+      "name": "Aztreonam",
+      "family": "MONOBACTAM",
+      "spectrum": "NARROW",
+      "description": "Monobactam. Activo solo contra Gram negativos. Estable frente a MBL. Hidrolizado por BLEE y KPC."
+    },
+    {
+      "id": "abx_ceftriaxona",
+      "name": "Ceftriaxona",
+      "family": "CEPHALOSPORIN",
+      "spectrum": "BROAD",
+      "description": "Cefalosporina de tercera generación. Hidrolizada por BLEE, AmpC y carbapenemasas."
+    },
+    {
+      "id": "abx_cefepime",
+      "name": "Cefepime",
+      "family": "CEPHALOSPORIN",
+      "spectrum": "BROAD",
+      "description": "Cefalosporina de cuarta generación. Estable frente a AmpC. Hidrolizada por BLEE y carbapenemasas."
+    },
+    {
+      "id": "abx_pip_tazo",
+      "name": "Piperacilina-Tazobactam",
+      "family": "PENICILLIN",
+      "spectrum": "BROAD",
+      "description": "Penicilina anti-Pseudomona + inhibidor clásico. Hidrolizada por AmpC desreprimido y carbapenemasas."
+    },
+    {
+      "id": "abx_ampicilina",
+      "name": "Ampicilina",
+      "family": "PENICILLIN",
+      "spectrum": "NARROW",
+      "description": "Aminopenicilina. Activa contra E. faecalis. Hidrolizada por la mayoría de β-lactamasas."
+    },
+    {
+      "id": "abx_vancomicina",
+      "name": "Vancomicina",
+      "family": "GLYCOPEPTIDE",
+      "spectrum": "NARROW",
+      "description": "Glucopéptido. Activo contra Gram positivos incluyendo MRSA. Inactivo contra VRE (VanA)."
+    },
+    {
+      "id": "abx_teicoplanina",
+      "name": "Teicoplanina",
+      "family": "GLYCOPEPTIDE",
+      "spectrum": "NARROW",
+      "description": "Glucopéptido lipofílico. Activo contra VanB pero no contra VanA."
+    },
+    {
+      "id": "abx_linezolid",
+      "name": "Linezolid",
+      "family": "OXAZOLIDINONE",
+      "spectrum": "NARROW",
+      "description": "Oxazolidinona. Activo contra MRSA, VRE. Bacteriostático. Riesgo de mielotoxicidad en uso prolongado."
+    },
+    {
+      "id": "abx_daptomicina",
+      "name": "Daptomicina",
+      "family": "LIPOPEPTIDE",
+      "spectrum": "NARROW",
+      "description": "Lipopéptido bactericida. Activo contra Gram positivos incluyendo MRSA y VRE. No usar en neumonía (inactivado por surfactante)."
+    },
+    {
+      "id": "abx_colistina",
+      "name": "Colistina (Polimixina E)",
+      "family": "POLYMYXIN",
+      "spectrum": "NARROW",
+      "description": "Polimixina. Último recurso contra Gram negativos pan-resistentes. Nefrotoxicidad significativa."
+    },
+    {
+      "id": "abx_tigeciclina",
+      "name": "Tigeciclina",
+      "family": "TETRACYCLINE",
+      "spectrum": "BROAD",
+      "description": "Glicilciclina. Activa contra BLEE, KPC, MBL. No recomendada para bacteriemia ni ITU. Bajo nivel de actividad contra P. aeruginosa."
+    },
+    {
+      "id": "abx_ciprofloxacina",
+      "name": "Ciprofloxacina",
+      "family": "FLUOROQUINOLONE",
+      "spectrum": "BROAD",
+      "description": "Fluoroquinolona. Amplio espectro con actividad anti-Pseudomona. Resistencia creciente."
+    },
+    {
+      "id": "abx_amikacina",
+      "name": "Amikacina",
+      "family": "AMINOGLYCOSIDE",
+      "spectrum": "BROAD",
+      "description": "Aminoglucósido de mayor resistencia a inactivación enzimática. Activo contra muchos Gram negativos MDR."
+    },
+    {
+      "id": "abx_tmp_smx",
+      "name": "Trimetoprima-Sulfametoxazol",
+      "family": "OTHER",
+      "spectrum": "BROAD",
+      "description": "Antifólico. Tratamiento de elección para S. maltophilia y Nocardia."
+    },
+    {
+      "id": "abx_ceftazidima",
+      "name": "Ceftazidima",
+      "family": "CEPHALOSPORIN",
+      "spectrum": "BROAD",
+      "description": "Cefalosporina de tercera generación con actividad anti-Pseudomona. Hidrolizada por BLEE y carbapenemasas."
+    },
+    {
+      "id": "abx_imipenem_rele",
+      "name": "Imipenem-Relebactam",
+      "family": "BL_BLI_COMBINATION",
+      "spectrum": "EXTENDED",
+      "description": "Carbapenem + inhibidor de clase A y C. Activo contra KPC y AmpC. No activo contra MBL ni OXA-48."
+    },
+    {
+      "id": "abx_cefiderocol",
+      "name": "Cefiderocol",
+      "family": "CEPHALOSPORIN",
+      "spectrum": "EXTENDED",
+      "description": "Cefalosporina siderófora. Estable frente a carbapenemasas de clase A, B y D. Mecanismo de entrada independiente de porinas."
+    }
+  ],
+  "relations": [
+    {"source_id": "path_kpneumoniae", "target_id": "mech_kpc", "type": "EXPRESSES", "evidence_level": "GUIDELINE", "notes": "Enzima más prevalente en K. pneumoniae en Latinoamérica"},
+    {"source_id": "path_kpneumoniae", "target_id": "mech_ndm", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY", "notes": "Prevalencia creciente globalmente"},
+    {"source_id": "path_kpneumoniae", "target_id": "mech_oxa48", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY", "notes": "Prevalente en Medio Oriente, norte de África y Europa"},
+    {"source_id": "path_kpneumoniae", "target_id": "mech_ctxm", "type": "EXPRESSES", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_paeruginosa", "target_id": "mech_vim", "type": "EXPRESSES", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_paeruginosa", "target_id": "mech_imp", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "path_paeruginosa", "target_id": "mech_efflux", "type": "EXPRESSES", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_paeruginosa", "target_id": "mech_porin_loss", "type": "EXPRESSES", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_abaumannii", "target_id": "mech_oxa48", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY", "notes": "Enzimas OXA-23/24/58 prevalentes"},
+    {"source_id": "path_abaumannii", "target_id": "mech_ndm", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "path_ecoli", "target_id": "mech_ctxm", "type": "EXPRESSES", "evidence_level": "GUIDELINE", "notes": "CTX-M-15 es el alelo más frecuente"},
+    {"source_id": "path_ecoli", "target_id": "mech_ndm", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "path_saureus", "target_id": "mech_meca", "type": "EXPRESSES", "evidence_level": "GUIDELINE", "notes": "Define fenotipo MRSA"},
+    {"source_id": "path_efaecium", "target_id": "mech_vana", "type": "EXPRESSES", "evidence_level": "GUIDELINE", "notes": "Define fenotipo VRE"},
+    {"source_id": "path_efaecium", "target_id": "mech_vanb", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "path_ecloaceae", "target_id": "mech_ampc", "type": "EXPRESSES", "evidence_level": "GUIDELINE", "notes": "AmpC cromosómico inducible"},
+    {"source_id": "path_ecloaceae", "target_id": "mech_ctxm", "type": "EXPRESSES", "evidence_level": "CLINICAL_STUDY"},
+
+    {"source_id": "mech_kpc", "target_id": "abx_meropenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_ertapenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_ceftriaxona", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_cefepime", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_ceftazidima", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_pip_tazo", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_aztreonam", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_cza", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_mvb", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_imipenem_rele", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_cefiderocol", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_kpc", "target_id": "abx_colistina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_kpc", "target_id": "abx_tigeciclina", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_kpc", "target_id": "abx_amikacina", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+
+    {"source_id": "mech_ndm", "target_id": "abx_meropenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_ertapenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_ceftriaxona", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_cefepime", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_ceftazidima", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_pip_tazo", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_cza", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_mvb", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_imipenem_rele", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_aztreonam", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_cefiderocol", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_ndm", "target_id": "abx_colistina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ndm", "target_id": "abx_tigeciclina", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+
+    {"source_id": "mech_vim", "target_id": "abx_meropenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vim", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vim", "target_id": "abx_ceftazidima", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vim", "target_id": "abx_cza", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vim", "target_id": "abx_aztreonam", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vim", "target_id": "abx_cefiderocol", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_vim", "target_id": "abx_colistina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_oxa48", "target_id": "abx_meropenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_oxa48", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_oxa48", "target_id": "abx_ertapenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_oxa48", "target_id": "abx_cza", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_oxa48", "target_id": "abx_cefiderocol", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_oxa48", "target_id": "abx_colistina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_ctxm", "target_id": "abx_ceftriaxona", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_ceftazidima", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_cefepime", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_aztreonam", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_meropenem", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_imipenem", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_ertapenem", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ctxm", "target_id": "abx_pip_tazo", "type": "PARTIAL_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_ctxm", "target_id": "abx_cza", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_ampc", "target_id": "abx_ceftriaxona", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ampc", "target_id": "abx_ceftazidima", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ampc", "target_id": "abx_pip_tazo", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ampc", "target_id": "abx_cefepime", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ampc", "target_id": "abx_meropenem", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_ampc", "target_id": "abx_cza", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_meca", "target_id": "abx_pip_tazo", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_ceftriaxona", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_cefepime", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_meropenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_vancomicina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_linezolid", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_meca", "target_id": "abx_daptomicina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_vana", "target_id": "abx_vancomicina", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vana", "target_id": "abx_teicoplanina", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vana", "target_id": "abx_linezolid", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vana", "target_id": "abx_daptomicina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_vanb", "target_id": "abx_vancomicina", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vanb", "target_id": "abx_teicoplanina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vanb", "target_id": "abx_linezolid", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_vanb", "target_id": "abx_daptomicina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_efflux", "target_id": "abx_ciprofloxacina", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_efflux", "target_id": "abx_meropenem", "type": "PARTIAL_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+    {"source_id": "mech_efflux", "target_id": "abx_colistina", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+
+    {"source_id": "mech_porin_loss", "target_id": "abx_imipenem", "type": "HYDROLYZES", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_porin_loss", "target_id": "abx_meropenem", "type": "RETAINS_ACTIVITY", "evidence_level": "GUIDELINE"},
+    {"source_id": "mech_porin_loss", "target_id": "abx_ceftolozane", "type": "RETAINS_ACTIVITY", "evidence_level": "CLINICAL_STUDY"},
+
+    {"source_id": "path_paeruginosa", "target_id": "abx_ertapenem", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_paeruginosa", "target_id": "abx_ceftriaxona", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_abaumannii", "target_id": "abx_ertapenem", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_abaumannii", "target_id": "abx_aztreonam", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_smaltophilia", "target_id": "abx_meropenem", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_smaltophilia", "target_id": "abx_imipenem", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_efaecium", "target_id": "abx_ceftriaxona", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"},
+    {"source_id": "path_efaecium", "target_id": "abx_ampicilina", "type": "INTRINSIC_RESISTANCE", "evidence_level": "GUIDELINE"}
+  ],
+  "synergies": [
+    {
+      "drug_ids": ["abx_cza", "abx_aztreonam"],
+      "rationale": "CZA + ATM: Aztreonam es estable frente a MBL. Avibactam protege al aztreonam de las serina β-lactamasas coproducidas.",
+      "evidence_level": "CLINICAL_STUDY",
+      "target_mechanisms": ["mech_ndm", "mech_vim", "mech_imp"]
+    },
+    {
+      "drug_ids": ["abx_cefiderocol"],
+      "rationale": "Cefiderocol es activo contra carbapenemasas de clase A, B y D gracias a su mecanismo de sideróforo.",
+      "evidence_level": "CLINICAL_STUDY",
+      "target_mechanisms": ["mech_kpc", "mech_ndm", "mech_vim", "mech_oxa48"]
+    }
+  ]
+}
